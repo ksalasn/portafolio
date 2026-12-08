@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kate Salas · Diseño gráfico</title>
+<meta name="claude:search" content="Portafolio web de una diseñadora gráfica y publicitaria con proyectos de branding, logotipos, piezas para redes sociales, brochures, menús y gran formato. El visitante recorre casos destacados, filtra una galería por categoría y abre cada pieza en grande. Diseño editorial en blanco y negro con un campo rosa empolvado y tipografía serif de alto contraste. Similar a un sitio de portafolio de estudio creativo.">
+<meta name="description" content="Kate Salas, diseño gráfico y publicitario: branding, redes sociales, editorial e impresos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, seguro y editorial; deja que el trabajo hable.
+   IDEA: el libro de portafolio impreso de la diseñadora, con pruebas de color abiertas sobre la mesa.
+   PICTURE: abanico de piezas reales sobre un campo rosa a sangre, bajo un nombre enorme.
+   COLOUR and TYPE: blanco y tinta casi negra, campo rosa empolvado tomado del proyecto Alma; Playfair Display (como su monograma) + Poppins.
+   LAYOUT: nombre a todo el ancho, abanico debajo, casos alternados, galería filtrable en columnas, contacto en el campo rosa. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f1eeea);--soft:light-dark(#5d5a57,#b3aea8);
+  --line:light-dark(#e4e1dd,#2c2a28);--tile:light-dark(#f3f2f0,#1c1b1a);
+  --rose:light-dark(#ecc9bd,#5a3a33);--rose-ink:light-dark(#151515,#f6e4dd);
+  --serif:"Playfair Display",Didot,"Bodoni 72",Georgia,serif;--sans:Poppins,"Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-weight:300;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(24px,2.6vw,32px)}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lede{color:var(--soft);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto}
+.mono{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.06em;line-height:1;border-top:2px solid currentColor;padding-top:3px}
+.brand span:last-child{font-weight:500;font-size:15px}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;padding:10px 0;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+@media(max-width:760px){.bar{gap:8px 16px;padding-block:10px 0}nav{order:3;width:100%;gap:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:8px 0 10px}.bar .btn{min-height:40px;padding:0 16px}}
+
+/* Hero */
+.hero{padding:clamp(40px,6vw,80px) max(5vw,16px) 0}
+.hero .kicker{font-size:15px;color:var(--soft);margin-bottom:14px}
+.name{font-family:var(--serif);font-weight:500;font-size:clamp(64px,15vw,210px);line-height:.9;letter-spacing:-.02em;margin:0}
+.name em{font-style:italic}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:28px}
+.intro p{font-size:clamp(17px,1.6vw,20px);margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.intro{grid-template-columns:1fr}.cta{justify-content:flex-start}}
+.fan{background:var(--rose);margin-top:clamp(36px,5vw,64px);padding:clamp(36px,5vw,64px) max(5vw,16px);overflow:hidden}
+.fan-in{display:flex;justify-content:center;align-items:center;max-width:1240px;margin:0 auto}
+.fan figure{margin:0 -2.2%;flex:0 1 22%;box-shadow:0 18px 40px -12px rgba(40,20,15,.35),0 2px 6px rgba(40,20,15,.12);background:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fan figure:nth-child(1){transform:rotate(-7deg) translateY(18px)}
+.fan figure:nth-child(2){transform:rotate(-3deg)}
+.fan figure:nth-child(3){transform:translateY(-14px);flex-basis:26%;z-index:2}
+.fan figure:nth-child(4){transform:rotate(3deg)}
+.fan figure:nth-child(5){transform:rotate(7deg) translateY(18px)}
+.fan figure:hover{transform:translateY(-22px) rotate(0);z-index:3}
+@media(max-width:600px){.fan figure:nth-child(1),.fan figure:nth-child(5){display:none}.fan figure{flex-basis:34%}.fan figure:nth-child(3){flex-basis:38%}}
+
+/* Ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ticker div{display:inline-flex;gap:40px;animation:slide 38s linear infinite;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-style:italic}
+.ticker span::after{content:"✦";font-style:normal;font-size:.6em;margin-left:40px;vertical-align:middle;color:var(--soft)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}.fan figure{transition:none}}
+
+/* Section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{margin:0;color:var(--soft)}
+
+/* Case studies */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.case:nth-of-type(even){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.case:nth-of-type(even) .copy{order:2}
+.copy{position:sticky;top:96px}
+.copy .tag{font-size:14px;color:var(--soft);margin-bottom:10px}
+.copy h3{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.chips li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots .wide{grid-column:1/-1}
+.shots button{padding:0;border:0;background:var(--tile);cursor:zoom-in;display:block;width:100%}
+.shots img{width:100%}
+@media(max-width:800px){.case,.case:nth-of-type(even){grid-template-columns:1fr}.case:nth-of-type(even) .copy{order:0}.copy{position:static}}
+
+/* Logos */
+.logos{background:var(--tile)}
+.logos .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.logos button{padding:0;border:0;background:#f1f2f0;cursor:zoom-in}
+@media(max-width:700px){.logos .grid{grid-template-columns:1fr}}
+
+/* Gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:inherit;font-size:14px;font-weight:400;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters small{opacity:.6;margin-left:6px}
+.masonry{columns:4 240px;column-gap:16px}
+.masonry button{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:var(--tile);cursor:zoom-in;break-inside:avoid;position:relative;text-align:left;font:inherit;color:inherit}
+.masonry figcaption{font-size:13px;color:var(--soft);padding:8px 2px 2px;background:var(--bg)}
+.masonry img{width:100%;transition:opacity .25s}
+.masonry button:hover img{opacity:.88}
+
+/* Clients, services, about */
+.clients{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);line-height:1.35;max-width:none}
+.clients span{white-space:nowrap}
+.clients span:not(:last-child)::after{content:" · ";color:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:24px;margin-bottom:8px}
+.svc p{color:var(--soft);margin:0;font-size:15px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .card{background:#eff0ee;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.about .card img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--rose);color:var(--rose-ink)}
+.contact h2{font-size:clamp(40px,7vw,92px);margin-bottom:24px}
+.contact .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:36px}
+.contact .ways a{display:block;text-decoration:none;border-top:1px solid currentColor;padding-top:14px}
+.contact .ways small{display:block;font-size:14px;opacity:.7}
+.contact .ways b{font-weight:500;font-size:18px;overflow-wrap:anywhere}
+.contact .btn{border-color:var(--rose-ink)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+
+/* Lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog::backdrop{background:rgba(12,12,12,.92)}
+.lb{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;padding:56px 72px 20px}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center;width:auto;height:auto;min-height:0}
+.lb p{text-align:center;margin:14px auto 0;font-size:15px;opacity:.85}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb .x{top:12px;right:12px}.lb .prev{left:12px;top:50%}.lb .next{right:12px;top:50%}
+@media(max-width:600px){.lb{padding:64px 8px 16px}.lb .prev,.lb .next{top:auto;bottom:10px}.lb p{padding:0 56px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#inicio" aria-label="Kate Salas, inicio"><span class="mono">KS</span><span>Kate Salas</span></a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a><a href="#galeria">Galería</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn solid" href="#contacto">Hablemos</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Diseño gráfico y publicitario · Costa Rica</p>
+    <h1 class="name">Kate <em>Salas</em></h1>
+    <div class="intro">
+      <p>Diseño identidades de marca, piezas para redes sociales e impresos que hacen que una marca se vea clara, coherente y fácil de recordar.</p>
+      <div class="cta"><a class="btn solid" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></div>
+    </div>
+  </div>
+</section>
+<div class="fan" aria-hidden="true">
+  <div class="fan-in">
+    <figure><img src="img/monterrey-openhouse.jpg" width="1200" height="1200" alt=""></figure>
+    <figure><img src="img/kenana-1.jpg" width="929" height="1800" alt=""></figure>
+    <figure><img src="img/macopa.jpg" width="1236" height="1600" alt=""></figure>
+    <figure><img src="img/wine-menu.jpg" width="1082" height="1400" alt=""></figure>
+    <figure><img src="img/lexus-storytelling.jpg" width="1000" height="1000" alt=""></figure>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <div class="head"><h2>Proyectos destacados</h2><p>Identidades completas, de la idea a la aplicación.</p></div>
+    <div id="cases"></div>
+  </div>
+</section>
+
+<section class="band logos" id="marcas">
+  <div class="wrap">
+    <div class="head"><h2>Marcas y logotipos</h2><p>Una selección de identidades diseñadas para negocios de distintos sectores.</p></div>
+    <div class="grid">
+      <button type="button" data-lb="logos-1" data-cap="Marcas y logotipos, selección I"><img src="img/logos-1.jpg" width="2000" height="1091" alt="Logotipos de Dropping Life, LG Arquitectos, Judá Beauty, Plasmar, Kenana, La Conversa, Global Commerce Foundation, La Barra, Woodland Park, Little College, Thames Dental y Fanatics" loading="lazy"></button>
+      <button type="button" data-lb="logos-2" data-cap="Marcas y logotipos, selección II"><img src="img/logos-2.jpg" width="2000" height="1091" alt="Segunda selección de logotipos" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="galeria">
+  <div class="wrap">
+    <div class="head"><h2>Galería</h2><p>Piezas para redes, editorial, menús, empaque y gran formato.</p></div>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtrar galería"></div>
+    <div class="masonry" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Marcas para las que he diseñado</h2></div>
+    <p class="clients" id="clients"></p>
+  </div>
+</section>
+
+<section class="band" id="servicios" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Servicios</h2><p>Lo que puedo hacer por tu marca.</p></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="sobre-mi" style="padding-top:0">
+  <div class="wrap about">
+    <div class="card"><img src="img/ks-cover.jpg" width="1600" height="873" alt="Monograma KS de Kate Salas, diseño gráfico y publicitario" loading="lazy"></div>
+    <div>
+      <h2 style="margin-bottom:20px">Sobre mí</h2>
+      <p class="lede">Soy Kate Salas, diseñadora gráfica y publicitaria. Trabajo con marcas que necesitan comunicar con claridad: desde la creación de un logotipo y su sistema visual, hasta las piezas del día a día para redes sociales, campañas, menús, brochures y material impreso.</p>
+      <p class="lede">Me gusta entender primero el negocio y a su público, y después diseñar con intención: cada color, tipografía y composición tiene que ayudar a vender, informar o emocionar. He diseñado para sectores como salud, educación, belleza, gastronomía, retail y tecnología.</p>
+      <a class="btn" href="#contacto">Trabajemos juntos</a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Tenés un proyecto en mente?</h2>
+    <p style="font-size:18px">Contame sobre tu marca y lo que necesitás. Respondo con una propuesta a la medida.</p>
+    <div class="ways" id="ways"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© <span id="yr">2026</span> Kate Salas · Diseño gráfico y publicitario</span>
+  <a href="#inicio">Volver arriba ↑</a>
+</footer>
+
+<dialog id="lb" aria-label="Vista ampliada">
+  <div class="lb">
+    <img id="lbImg" alt="">
+    <p id="lbCap"></p>
+    <button class="x" type="button" aria-label="Cerrar">✕</button>
+    <button class="prev" type="button" aria-label="Anterior">←</button>
+    <button class="next" type="button" aria-label="Siguiente">→</button>
+  </div>
+</dialog>
+
+<script>
+{
+/* ===== Datos de contacto: reemplazar por los reales ===== */
+const CONTACT = [
+  {label:"Correo", value:"ksalasn@gmail.com", href:"mailto:ksalasn@gmail.com"},
+  {label:"WhatsApp", value:"+506 8560 9692", href:"https://wa.me/50685609692"}
+];
+
+const SERVICES = [
+  ["Identidad de marca","Logotipo, paleta de color, tipografías, variaciones y manual básico de uso."],
+  ["Redes sociales","Posts, historias y campañas con una línea gráfica coherente para cada marca."],
+  ["Diseño editorial","Brochures, catálogos, revistas, fichas técnicas y presentaciones."],
+  ["Menús y cartas","Cartas de vinos, menús y material para restaurantes y bares."],
+  ["Empaque y producto","Etiquetas, cajas y piezas de producto listas para producción."],
+  ["Gran formato","Roll-ups, banners y material para eventos y puntos de venta."]
+];
+
+const CLIENTS = ["Leonisa","Essity","Saba","Lexus Editores","Macopa","Promedia","EuroSkin","Oasis Medical","Monterrey Preschool","Little College","Fanatics Sports Bar","Sardimar","Converge Networks","Kenana"];
+
+const TICK = ["Branding","Logotipos","Redes sociales","Diseño editorial","Empaque","Menús","Campañas","Gran formato"];
+
+/* Casos destacados: [archivo, ancho, alto, ancho completo] */
+const CASES = [
+  {tag:"Branding · Joyería y accesorios", title:"Alma", text:"Identidad para una marca de joyería: un monograma de arcos que forma la “A” y la “M”, acompañado de una serif elegante. El sistema se aplica en empaques, bolsas, tarjetas, rótulo luminoso y estampado en relieve.", chips:["Logotipo","Monograma","Empaque","Señalética"], shots:[["alma",2000,1247,1]]},
+  {tag:"Branding · Moda", title:"Kenana", text:"Sistema visual completo: fotografía de referencia, paleta de color, variaciones del logotipo y tipografías, llevado a bolsas, etiquetas colgantes, sellos y papelería.", chips:["Identidad visual","Paleta","Tipografía","Papelería"], shots:[["kenana-1",929,1800],["kenana-2",929,1800]]},
+  {tag:"Rediseño de logotipo · Veterinaria", title:"The Woof Dr.", text:"Rediseño de una marca de cuidado preventivo para mascotas: un logotipo más legible y amable, versiones en sello, paleta cálida y un patrón ilustrado de perritos para aplicaciones.", chips:["Rediseño","Antes y después","Patrón","Sellos"], shots:[["woof-2",1200,1500],["woof-1",1200,1500]]},
+  {tag:"Impresos · Catálogo de producto", title:"Catálogo de puros", text:"Brochure plegable para una línea de puros premium: cada vitola con su ficha técnica, nivel de fuerza y una dirección de arte en negro, dorado y texturas de mármol.", chips:["Brochure","Ficha técnica","Dirección de arte"], shots:[["igm-brochure",1800,1324,1],["impresos-collage",2000,773,1]]},
+  {tag:"Editorial · Publicación institucional", title:"Macopa", text:"Página de revista para celebrar a las instituciones que confían en la marca: jerarquía clara, cifras protagonistas y una composición cálida con los colores corporativos.", chips:["Revista","Anuncio","Composición"], shots:[["macopa",1236,1600],["trilaser",2000,1414]]}
+];
+
+/* Galería: [archivo, ancho, alto, categoría, título] */
+const CATS = {redes:"Redes sociales", producto:"Producto y empaque", editorial:"Editorial y brochures", menus:"Menús y cartas", gran:"Gran formato"};
+const GALLERY = [
+  ["redes-collage",1800,1431,"redes","Selección de piezas para redes sociales"],
+  ["monterrey-openhouse",1200,1200,"redes","Monterrey Preschool · Open House"],
+  ["lexus-14feb",1000,1000,"redes","Lexus Editores · Día del Amor y la Amistad"],
+  ["green-kids",906,1400,"redes","Green Kids Love the Animals · Campaña de donación"],
+  ["promedia-libertad",1200,1200,"redes","Promedia · Mes de la Patria"],
+  ["little-college-matricula",1400,1050,"redes","Little College · Matrícula abierta"],
+  ["sardigame",1200,1200,"redes","Sardimar · Sardigame"],
+  ["essity-salud",506,900,"redes","Essity · Día Mundial de la Salud"],
+  ["lexus-regreso",1000,1000,"redes","Lexus Editores · Regreso a clases"],
+  ["escath",940,1000,"redes","Escath · Campaña de gimnasio"],
+  ["saba-moyo",1400,838,"redes","Saba × Moyo · Promoción"],
+  ["story-ciberseguridad",675,1200,"redes","Campaña de ciberseguridad · Historia"],
+  ["little-college-gratis",1000,1000,"redes","Little College · Matrícula gratis"],
+  ["ultragemini",1000,1000,"redes","Oasis Medical · Ultra Gemini"],
+  ["flores-sabados",922,1000,"redes","Comité de Deportes de Flores · Sábados recreativos"],
+  ["lexus-novedades",1000,1000,"redes","Lexus Editores · Novedades"],
+  ["monterrey-openhouse-2",1098,1100,"redes","Monterrey Preschool · Open House"],
+  ["euroskin-argireline",900,900,"redes","EuroSkin · Argireline"],
+  ["campana-preview",2000,726,"redes","Campaña · Serie de piezas"],
+  ["redes-collage-2",2000,773,"redes","Redes sociales · Salud, seguros y servicios"],
+  ["bejuco",900,900,"producto","Bejuco Sunset · Logotipo"],
+  ["euroskin-vials",1000,1000,"producto","EuroSkin · Empaque de viales"],
+  ["betsa-serum",888,1100,"producto","Betsa Beauty · Etiqueta de sérum"],
+  ["euroskin-glowc",900,900,"producto","EuroSkin · Glow-C"],
+  ["saba-sensitiv",975,1300,"producto","Saba Sensiti-V · Pieza de producto"],
+  ["essity-jobst",1538,1548,"editorial","Essity · JOBST, ficha de producto"],
+  ["brochure-microcuencas",1266,1071,"editorial","Programa de conservación de microcuencas · Brochure"],
+  ["essity-heridas",1388,1400,"editorial","Essity · Cuidado de heridas"],
+  ["brochure-lavamanos",2000,639,"editorial","Brochure informativo · Tríptico"],
+  ["pris-closet",789,1300,"editorial","Pris Closet · Hoja de presentación"],
+  ["brochure-transportes",1250,810,"editorial","Brochure corporativo · Tríptico"],
+  ["brochure-borinquen",820,591,"editorial","Borinquen · Folleto turístico"],
+  ["brochure-toallas",1132,472,"editorial","Brochure de producto · Toallas"],
+  ["wine-menu",1082,1400,"menus","Fanatics Sports Bar · Wine Menu"],
+  ["vinos-champanes",1015,1300,"menus","Fanatics Sports Bar · Vinos y champañas"],
+  ["fanatics-oferta",728,1300,"menus","Fanatics Sports Bar · Nueva oferta"],
+  ["menus-bread-house",2000,882,"menus","Bread House · Menús"],
+  ["rollup-monterrey",875,1000,"gran","Monterrey Preschool · Derechos de la niñez"],
+  ["rollup-infinito",943,1400,"gran","Infinito Systems · Roll-up"],
+  ["rollup-essity",781,900,"gran","Essity · Roll-up"],
+  ["rollup-converge",1300,1083,"gran","Converge Networks · Roll-up"]
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = (f,w,h,alt) => `<img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+
+$("#tick").innerHTML = [...TICK, ...TICK].map(t => `<span>${esc(t)}</span>`).join("");
+$("#svc").innerHTML = SERVICES.map(([t,d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("#clients").innerHTML = CLIENTS.map(c => `<span>${esc(c)}</span>`).join(" ");
+$("#ways").innerHTML = CONTACT.map(c => `<a href="${esc(c.href)}" target="_blank" rel="noopener"><small>${esc(c.label)}</small><b>${esc(c.value)}</b></a>`).join("");
+$("#yr").textContent = new Date().getFullYear();
+
+$("#cases").innerHTML = CASES.map(c => `
+  <article class="case">
+    <div class="copy"><p class="tag">${esc(c.tag)}</p><h3>${esc(c.title)}</h3><p class="lede">${esc(c.text)}</p>
+      <ul class="chips">${c.chips.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="shots">${c.shots.map(([f,w,h,wide]) => `<button type="button" class="${wide ? "wide" : ""}" data-lb="${f}" data-cap="${esc(c.title + " · " + c.tag)}">${img(f,w,h,c.title + ", " + c.tag)}</button>`).join("")}</div>
+  </article>`).join("");
+
+/* Filtros */
+let filter = "todo";
+try { filter = localStorage.getItem("ks-filter") || "todo"; } catch (e) {}
+const count = k => GALLERY.filter(g => k === "todo" || g[3] === k).length;
+const renderFilters = () => {
+  $("#filters").innerHTML = [["todo","Todo"], ...Object.entries(CATS)].map(([k,v]) =>
+    `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${esc(v)}<small>${count(k)}</small></button>`).join("");
+};
+const renderGrid = () => {
+  $("#grid").innerHTML = GALLERY.filter(g => filter === "todo" || g[3] === filter).map(([f,w,h,c,t]) =>
+    `<button type="button" data-lb="${f}" data-cap="${esc(t)}"><figure style="margin:0">${img(f,w,h,t)}<figcaption>${esc(t)}</figcaption></figure></button>`).join("");
+};
+if (!CATS[filter]) filter = "todo";
+renderFilters(); renderGrid();
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  filter = b.dataset.f;
+  try { localStorage.setItem("ks-filter", filter); } catch (e) {}
+  renderFilters(); renderGrid();
+});
+
+/* Lightbox */
+const dlg = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+let list = [], pos = 0;
+const show = () => {
+  const b = list[pos];
+  lbImg.src = `img/${b.dataset.lb}.jpg`;
+  lbImg.alt = b.dataset.cap; lbCap.textContent = `${b.dataset.cap}  ·  ${pos + 1} / ${list.length}`;
+};
+const step = d => { pos = (pos + d + list.length) % list.length; show(); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lb]"); if (!b) return;
+  const scope = b.closest("#grid, .shots, .logos") || document;
+  list = [...scope.querySelectorAll("[data-lb]")]; pos = list.indexOf(b);
+  show();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+});
+dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+dlg.querySelector(".prev").addEventListener("click", () => step(-1));
+dlg.querySelector(".next").addEventListener("click", () => step(1));
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.classList.contains("lb")) dlg.close(); });
+document.addEventListener("keydown", e => {
+  if (!dlg.open) return;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
+});
+}
+</script>
+</body>
+</html>
